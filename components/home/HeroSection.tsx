@@ -92,7 +92,7 @@ export default function HeroSection() {
                 {/* Right Content - Stat Cards (Desktop Only) */}
                 <div className="hidden lg:flex flex-col gap-6 w-full max-w-[320px]">
                     {[
-                        { title: "Mean Score", value: "7.0", sub: "KCSE 2025" },
+                        { title: "Mean Score", value: "8.2", sub: "KCSE 2025" },
                         { title: "Students", value: "487+", sub: "Enrolled Girls" },
                         { title: "Status", value: "C3", sub: "Senior School" },
                     ].map((stat, idx) => (

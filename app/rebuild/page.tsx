@@ -78,6 +78,15 @@ export default function RebuildPage() {
                 </div>
             </section>
 
+            {/* Photo strip */}
+            <div className="grid grid-cols-4 h-44 overflow-hidden">
+                {['/img/DSC_6652.JPG', '/img/DSC_6656.JPG', '/img/DSC_6660.JPG', '/img/DSC_6664.JPG'].map((src, i) => (
+                    <div key={i} className="relative overflow-hidden">
+                        <Image src={src} alt="School" fill className="object-cover hover:scale-105 transition-transform duration-500" />
+                    </div>
+                ))}
+            </div>
+
             {/* Main Content Area */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20 pb-24">
                 <div className="flex flex-col lg:flex-row gap-12">

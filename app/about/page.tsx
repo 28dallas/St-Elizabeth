@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
 function AnimatedCounter({ end, duration = 2 }: { end: number; duration?: number }) {
@@ -31,15 +32,8 @@ export default function AboutPage() {
         <div className="bg-white">
             {/* Hero Section */}
             <section className="min-h-[65vh] bg-gradient-to-br from-emerald-primary via-emerald-primary to-emerald-light flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 opacity-5">
-                    <svg className="w-full h-full" viewBox="0 0 1200 800">
-                        <defs>
-                            <pattern id="topo" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                                <path d="M 0 50 Q 25 45 50 50 T 100 50" fill="none" stroke="currentColor" strokeWidth="0.5" />
-                            </pattern>
-                        </defs>
-                        <rect width="1200" height="800" fill="url(#topo)" />
-                    </svg>
+                <div className="absolute inset-0 z-0">
+                    <Image src="/img/DSC_6601.JPG" alt="St. Elizabeth students" fill className="object-cover opacity-30 mix-blend-overlay" />
                 </div>
 
                 <motion.div
@@ -76,7 +70,7 @@ export default function AboutPage() {
                             { number: '487', label: 'Students Enrolled' },
                             { number: '20', label: 'Years of Service' },
                             { number: '500', label: 'At-Risk Girls Rescued & Graduated' },
-                            { number: '7', label: 'Best KCSE Mean Score' },
+                            { number: '8', label: 'Best KCSE Mean Score' },
                             { number: '50000', label: 'Trees Planted (Going Green)' },
                         ].map((stat, i) => (
                             <motion.div
@@ -88,7 +82,7 @@ export default function AboutPage() {
                             >
                                 <div className="font-display text-4xl font-bold text-emerald-primary mb-2">
                                     <AnimatedCounter end={parseInt(stat.number)} />
-                                    {stat.number === '7' && '.0'}
+                                    {stat.number === '8' && '.2'}
                                     {(stat.number === '500' || stat.number === '50000') && '+'}
                                 </div>
                                 <p className="font-sans text-sm uppercase tracking-wide text-gray-600">{stat.label}</p>
@@ -97,6 +91,15 @@ export default function AboutPage() {
                     </div>
                 </div>
             </section>
+
+            {/* Photo Strip */}
+            <div className="grid grid-cols-4 h-48 overflow-hidden">
+                {['/img/DSC_6603.JPG', '/img/DSC_6607.JPG', '/img/DSC_6612.JPG', '/img/DSC_6618.JPG'].map((src, i) => (
+                    <div key={i} className="relative overflow-hidden">
+                        <Image src={src} alt="School life" fill className="object-cover hover:scale-105 transition-transform duration-500" />
+                    </div>
+                ))}
+            </div>
 
             {/* Origin Story */}
             <section className="py-32 px-4 sm:px-6 lg:px-8 bg-off-white">
@@ -107,6 +110,9 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                         >
+                            <div className="relative h-72 rounded-2xl overflow-hidden mb-8">
+                                <Image src="/img/DSC_6605.JPG" alt="School origin" fill className="object-cover" />
+                            </div>
                             <h2 className="font-display font-bold text-4xl text-ink mb-8">
                                 From County School to Community Cornerstone
                             </h2>
@@ -121,7 +127,7 @@ export default function AboutPage() {
                                 </p>
 
                                 <p>
-                                    Under the leadership of Principal Caroline Menach — herself a Pokot woman who survived the same pressures her students face — the school transformed academically. Mean scores climbed steadily from 4.7 to a historic 7.0, outperforming several larger national institutions in the North Rift region.
+                                    Under the leadership of Principal Caroline Menach — herself a Pokot woman who survived the same pressures her students face — the school transformed academically. Mean scores climbed steadily from 4.7 to a historic 8.2, outperforming several larger national institutions in the North Rift region.
                                 </p>
 
                                 <p>
@@ -136,6 +142,9 @@ export default function AboutPage() {
                             whileInView={{ opacity: 1, x: 0 }}
                             className="space-y-6"
                         >
+                            <div className="relative h-56 rounded-2xl overflow-hidden mb-6">
+                                <Image src="/img/DSC_6617.JPG" alt="School campus" fill className="object-cover" />
+                            </div>
                             {[
                                 { year: '2002', title: 'World Vision Rescue Centre', desc: 'Established on campus' },
                                 { year: '2010s', title: 'Leadership Transformation', desc: 'Caroline Menach appointed; turnaround begins' },
@@ -172,9 +181,10 @@ export default function AboutPage() {
 
             {/* Principal's Message */}
             <section className="py-32 px-4 sm:px-6 lg:px-8 bg-off-white relative">
-                <div className="absolute top-20 left-10 text-gold/5 text-9xl font-serif">"</div>
-
-                <div className="max-w-7xl mx-auto">
+                <div className="absolute inset-0 z-0 overflow-hidden">
+                    <Image src="/img/DSC_6625.JPG" alt="School campus" fill className="object-cover opacity-5" />
+                </div>
+                <div className="max-w-7xl mx-auto relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
                         {/* Left: Message */}
                         <motion.div
@@ -203,6 +213,15 @@ export default function AboutPage() {
                                     Her hobbies — mountain climbing, jogging, adventure travel, and Bible study — reflect the same spirit of relentless forward motion she instills in every student at Morpus.
                                 </p>
                             </div>
+
+                            {/* Photo row under principal text */}
+                            <div className="grid grid-cols-3 gap-4 mt-10">
+                                {['/img/DSC_6629.JPG', '/img/DSC_6635.JPG', '/img/DSC_6640.JPG'].map((src, i) => (
+                                    <div key={i} className="relative h-40 rounded-xl overflow-hidden">
+                                        <Image src={src} alt="School life" fill className="object-cover" />
+                                    </div>
+                                ))}
+                            </div>
                         </motion.div>
 
                         {/* Right: Profile Card */}
@@ -211,8 +230,8 @@ export default function AboutPage() {
                             whileInView={{ opacity: 1, y: 0 }}
                             className="bg-emerald-primary text-white p-8 rounded-2xl h-fit"
                         >
-                            <div className="w-20 h-20 rounded-full bg-gold flex items-center justify-center mx-auto mb-6">
-                                <span className="font-display font-bold text-2xl text-emerald-primary">CM</span>
+                            <div className="relative h-48 rounded-xl overflow-hidden mb-6">
+                                <Image src="/img/DSC_6643.JPG" alt="Principal" fill className="object-cover" />
                             </div>
 
                             <h3 className="font-display font-bold text-xl text-center mb-2">Caroline Cheyech Menach</h3>
@@ -238,8 +257,11 @@ export default function AboutPage() {
             </section>
 
             {/* Our Values */}
-            <section className="py-32 px-4 sm:px-6 lg:px-8 bg-emerald-primary">
-                <div className="max-w-7xl mx-auto">
+            <section className="py-32 px-4 sm:px-6 lg:px-8 bg-emerald-primary relative overflow-hidden">
+                <div className="absolute inset-0 z-0">
+                    <Image src="/img/DSC_6651.JPG" alt="Students" fill className="object-cover opacity-10 mix-blend-overlay" />
+                </div>
+                <div className="max-w-7xl mx-auto relative z-10">
                     <h2 className="font-display font-bold text-4xl text-white text-center mb-16">The Three Pillars of Morpus</h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -247,17 +269,20 @@ export default function AboutPage() {
                             {
                                 icon: '🏆',
                                 title: 'Academic Excellence',
-                                desc: 'We hold our students to the highest academic standards. A mean score journey from 4.7 to 7.0 is not an accident — it is the product of discipline, dedicated teaching, and girls who refuse to be underestimated.',
+                                desc: 'We hold our students to the highest academic standards. A mean score journey from 4.7 to 8.2 is not an accident — it is the product of discipline, dedicated teaching, and girls who refuse to be underestimated.',
+                                img: '/img/DSC_6655.JPG',
                             },
                             {
                                 icon: '🛡️',
                                 title: 'Unbreakable Resilience',
                                 desc: 'Many of our students have survived circumstances that would break the spirit of most. At Morpus, we do not merely acknowledge their strength — we build upon it, turning survival into leadership.',
+                                img: '/img/DSC_6659.JPG',
                             },
                             {
                                 icon: '🌍',
                                 title: 'Service to Community',
                                 desc: 'Every graduate leaves Morpus with a responsibility — to return to her community as a role model, an advocate, and a living proof that education transforms not just one girl, but every family she touches.',
+                                img: '/img/DSC_6663.JPG',
                             },
                         ].map((pillar, i) => (
                             <motion.div
@@ -265,11 +290,17 @@ export default function AboutPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all hover:-translate-y-1"
+                                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-all hover:-translate-y-1"
                             >
-                                <div className="text-5xl mb-4">{pillar.icon}</div>
-                                <h3 className="font-display font-bold text-xl text-gold mb-4">{pillar.title}</h3>
-                                <p className="font-sans text-white/90 leading-relaxed">{pillar.desc}</p>
+                                <div className="relative h-40">
+                                    <Image src={pillar.img} alt={pillar.title} fill className="object-cover" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                                    <div className="absolute bottom-3 left-4 text-4xl">{pillar.icon}</div>
+                                </div>
+                                <div className="p-8">
+                                    <h3 className="font-display font-bold text-xl text-gold mb-4">{pillar.title}</h3>
+                                    <p className="font-sans text-white/90 leading-relaxed">{pillar.desc}</p>
+                                </div>
                             </motion.div>
                         ))}
                     </div>
@@ -284,6 +315,9 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden mb-8">
+                                <Image src="/img/DSC_6633.JPG" alt="Partners and community" fill className="object-cover" />
+                            </div>
                             <h2 className="font-display font-bold text-4xl text-ink mb-8">A Network Built on Trust</h2>
                             <p className="font-sans text-gray-700 leading-relaxed mb-6">
                                 St. Elizabeth Morpus does not stand alone. Since 2002, a constellation of world-class partners has gathered around this school's mission — bringing funding, mentorship, technical training, and international recognition to a school tucked in the hills of West Pokot.
@@ -326,6 +360,9 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden mb-8">
+                                <Image src="/img/DSC_6641.JPG" alt="HER Lab" fill className="object-cover" />
+                            </div>
                             <p className="text-gold text-sm font-semibold tracking-widest uppercase mb-4">Beyond the Classroom</p>
                             <h2 className="font-display font-bold text-4xl mb-8">The HER Lab — Where School Ends and Futures Begin</h2>
 
@@ -346,21 +383,26 @@ export default function AboutPage() {
 
                         <div className="space-y-6">
                             {[
-                                { story: 'Stephanie', before: 'Did not know how to use a computer', after: 'Now accesses online opportunities, runs digital business', quote: '"I feel more confident and able to support myself."' },
-                                { story: 'Babra', before: 'Community expected her to marry early', after: 'Can wire electrical circuits, planning own business', quote: '"I am leaving with direction, purpose and confidence."' },
-                                { story: 'Christine', before: 'Passionate about electrical work', after: 'Dreams of becoming electrician & businesswoman', quote: '"My skills are my future."' },
+                                { story: 'Stephanie', before: 'Did not know how to use a computer', after: 'Now accesses online opportunities, runs digital business', quote: '"I feel more confident and able to support myself."', img: '/img/DSC_6666.JPG' },
+                                { story: 'Babra', before: 'Community expected her to marry early', after: 'Can wire electrical circuits, planning own business', quote: '"I am leaving with direction, purpose and confidence."', img: '/img/DSC_6669.JPG' },
+                                { story: 'Christine', before: 'Passionate about electrical work', after: 'Dreams of becoming electrician & businesswoman', quote: '"My skills are my future."', img: '/img/DSC_6671.JPG' },
                             ].map((item, i) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="bg-white/5 backdrop-blur border border-white/10 p-6 rounded-lg"
+                                    className="bg-white/5 backdrop-blur border border-white/10 rounded-lg overflow-hidden flex gap-4"
                                 >
-                                    <p className="font-serif text-xl italic text-gold mb-4">{item.quote}</p>
-                                    <p className="font-display font-bold text-white mb-2">{item.story}'s Story</p>
-                                    <p className="font-sans text-xs text-white/60 mb-2">Before: {item.before}</p>
-                                    <p className="font-sans text-xs text-white/60">After: {item.after}</p>
+                                    <div className="relative w-24 flex-shrink-0">
+                                        <Image src={item.img} alt={item.story} fill className="object-cover" />
+                                    </div>
+                                    <div className="p-4">
+                                        <p className="font-serif text-lg italic text-gold mb-2">{item.quote}</p>
+                                        <p className="font-display font-bold text-white mb-1">{item.story}'s Story</p>
+                                        <p className="font-sans text-xs text-white/60 mb-1">Before: {item.before}</p>
+                                        <p className="font-sans text-xs text-white/60">After: {item.after}</p>
+                                    </div>
                                 </motion.div>
                             ))}
                         </div>

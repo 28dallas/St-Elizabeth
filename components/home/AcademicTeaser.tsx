@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import NextImage from "next/image";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { FiTrendingUp, FiAward, FiBook, FiBriefcase } from "react-icons/fi";
@@ -33,14 +34,14 @@ const CHART_DATA = [
     { year: "Year 2", score: 5.2, color: "bg-emerald-primary/70" },
     { year: "Year 3", score: 5.9, color: "bg-emerald-primary/80" },
     { year: "Year 4", score: 6.5, color: "bg-gold/80" },
-    { year: "Latest", score: 7.0, color: "bg-gold", highlight: true },
+    { year: "Latest", score: 8.2, color: "bg-gold", highlight: true },
 ];
 
 export default function AcademicTeaser() {
     const chartRef = useRef(null);
     const isInView = useInView(chartRef, { once: true, margin: "-100px" });
 
-    const maxScore = 8.0; // scale for chart height
+    const maxScore = 9.0; // scale for chart height
 
     return (
         <section className="py-24 bg-white w-full">
@@ -115,6 +116,15 @@ export default function AcademicTeaser() {
                             <p className="text-gray-600 font-sans text-lg leading-relaxed">
                                 We believe that excellence is not a status, but a habit. Despite being situated in an area prone to harsh climates and socio-economic hurdles, our girls consistently rise above, proving their academic mettle countrywide.
                             </p>
+                        </div>
+
+                        {/* Photo grid */}
+                        <div className="grid grid-cols-2 gap-3 h-48">
+                            {['/img/DSC_6593.JPG', '/img/DSC_6598.JPG', '/img/DSC_6602.JPG', '/img/DSC_6607.JPG'].map((src, i) => (
+                                <div key={i} className="relative rounded-xl overflow-hidden">
+                                    <NextImage src={src} alt="Students" fill className="object-cover hover:scale-105 transition-transform duration-500" />
+                                </div>
+                            ))}
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 mt-4">

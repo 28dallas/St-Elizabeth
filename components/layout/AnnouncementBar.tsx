@@ -9,7 +9,7 @@ const ANNOUNCEMENTS = [
     "🔥 URGENT: Feb 2026 Fire — Dormitory Destroyed. 132 Students Need Shelter. [Support Reconstruction →]",
     "📚 Grade 10 (Form 1) Admissions Open — 2025/2026 Academic Year",
     "🌿 St. Elizabeth Goes Green — 50,000 Trees and Counting",
-    "🏆 Mean Score 7.0 — Outperforming National Schools in the Region"
+    "🏆 Mean Score 8.2 — Outperforming National Schools in the Region"
 ];
 
 export default function AnnouncementBar() {

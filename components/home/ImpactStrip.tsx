@@ -23,7 +23,7 @@ export default function ImpactStrip() {
 
     const stats = [
         { label: "Lives Empowered", end: 500, suffix: "+" },
-        { label: "Mean Score Achieved", end: 7.0, decimals: 1, suffix: "" },
+        { label: "Mean Score Achieved", end: 8.2, decimals: 1, suffix: "" },
         { label: "Trees Planted", end: 50000, suffix: "+" },
         { label: "Girls Left Behind", end: 0, suffix: "" },
     ];

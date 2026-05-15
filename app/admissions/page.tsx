@@ -18,10 +18,15 @@ export default function AdmissionsPage() {
 
     return (
         <div className="bg-offwhite min-h-screen pt-24 pb-32">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
-                <h1 className="text-5xl font-display font-bold text-ink mb-6">
-                    Admissions Guide
-                </h1>
+            {/* Hero photo banner */}
+            <div className="relative h-56 w-full overflow-hidden mb-0">
+                <Image src="/img/DSC_6623.JPG" alt="Admissions" fill className="object-cover" />
+                <div className="absolute inset-0 bg-emerald-primary/60" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <h1 className="text-5xl font-display font-bold text-white">Admissions Guide</h1>
+                </div>
+            </div>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 pt-10">
                 <p className="text-xl text-gray-600 font-sans leading-relaxed">
                     Welcome to St. Elizabeth Girls Senior School Morpus. We are currently accepting applications for the 2025/2026 Academic Year.
                 </p>

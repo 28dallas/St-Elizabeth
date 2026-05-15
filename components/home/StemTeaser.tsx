@@ -3,12 +3,12 @@ import Image from "next/image";
 import { FiMonitor, FiVideo, FiActivity, FiSun, FiPieChart, FiPenTool } from "react-icons/fi";
 
 const STEM_CARDS = [
-    { title: "Computer Studies", icon: <FiMonitor /> },
-    { title: "Media Technology", icon: <FiVideo /> },
-    { title: "Sciences & Math", icon: <FiActivity /> },
-    { title: "Environmental Science", icon: <FiSun /> },
-    { title: "Business & Economics", icon: <FiPieChart /> },
-    { title: "Arts & Humanities", icon: <FiPenTool /> },
+    { title: "Computer Studies", icon: <FiMonitor />, img: '/img/DSC_6595.JPG' },
+    { title: "Media Technology", icon: <FiVideo />, img: '/img/DSC_6603.JPG' },
+    { title: "Sciences & Math", icon: <FiActivity />, img: '/img/DSC_6608.JPG' },
+    { title: "Environmental Science", icon: <FiSun />, img: '/img/DSC_6613.JPG' },
+    { title: "Business & Economics", icon: <FiPieChart />, img: '/img/DSC_6616.JPG' },
+    { title: "Arts & Humanities", icon: <FiPenTool />, img: '/img/DSC_6621.JPG' },
 ];
 
 export default function StemTeaser() {
@@ -41,14 +41,22 @@ export default function StemTeaser() {
                     {STEM_CARDS.map((card, idx) => (
                         <div
                             key={idx}
-                            className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-gold/30 flex flex-col items-center text-center cursor-default"
+                            className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-gold/30 flex flex-col items-center text-center cursor-default relative overflow-hidden"
                         >
-                            <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl text-gold mb-6 group-hover:scale-110 group-hover:bg-gold group-hover:text-white transition-all duration-300">
-                                {card.icon}
+                            <Image
+                                src={card.img}
+                                alt={card.title}
+                                fill
+                                className="object-cover opacity-20 group-hover:opacity-30 transition-opacity"
+                            />
+                            <div className="relative z-10 flex flex-col items-center">
+                                <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl text-gold mb-6 group-hover:scale-110 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                                    {card.icon}
+                                </div>
+                                <h3 className="font-display font-bold text-xl text-white group-hover:text-gold-light transition-colors">
+                                    {card.title}
+                                </h3>
                             </div>
-                            <h3 className="font-display font-bold text-xl text-white group-hover:text-gold-light transition-colors">
-                                {card.title}
-                            </h3>
                         </div>
                     ))}
                 </div>

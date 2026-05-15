@@ -2,19 +2,15 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function StemHubPage() {
     return (
         <div className="bg-white">
             {/* Hero Section */}
             <section className="min-h-[65vh] bg-gradient-to-br from-ink via-emerald-primary to-emerald-light flex items-center justify-center relative overflow-hidden px-4">
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" viewBox="0 0 1200 800">
-                        <circle cx="100" cy="100" r="50" fill="currentColor" />
-                        <circle cx="1100" cy="700" r="80" fill="currentColor" />
-                        <rect x="400" y="200" width="60" height="60" fill="currentColor" />
-                        <path d="M 600 0 L 650 50 L 600 100 L 550 50 Z" fill="currentColor" />
-                    </svg>
+                <div className="absolute inset-0 z-0">
+                    <Image src="/img/DSC_6611.JPG" alt="STEM Hub" fill className="object-cover opacity-30 mix-blend-overlay" />
                 </div>
 
                 <motion.div
@@ -58,8 +54,11 @@ export default function StemHubPage() {
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            className="grid grid-cols-2 gap-6"
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden mb-6">
+                                <Image src="/img/DSC_6636.JPG" alt="Digital Learning Centre" fill className="object-cover" />
+                            </div>
+                            <div className="grid grid-cols-2 gap-6">
                             {[
                                 { icon: '🖥️', title: 'Computer Workstations', desc: 'Student-to-computer ratio optimised' },
                                 { icon: '🌐', title: 'Internet Connectivity', desc: 'Connected, even in rural West Pokot' },
@@ -80,6 +79,7 @@ export default function StemHubPage() {
                                     <p className="font-sans text-xs text-gray-600">{item.desc}</p>
                                 </motion.div>
                             ))}
+                            </div>
                         </motion.div>
 
                         {/* Right: Content */}
@@ -132,6 +132,15 @@ export default function StemHubPage() {
                     </div>
                 </div>
             </section>
+
+            {/* Photo strip between sections */}
+            <div className="grid grid-cols-3 h-52 overflow-hidden">
+                {['/img/DSC_6638.JPG', '/img/DSC_6642.JPG', '/img/DSC_6646.JPG'].map((src, i) => (
+                    <div key={i} className="relative overflow-hidden">
+                        <Image src={src} alt="STEM" fill className="object-cover hover:scale-105 transition-transform duration-500" />
+                    </div>
+                ))}
+            </div>
 
             {/* STEM Pathways Deep-Dive */}
             <section className="py-32 px-4 sm:px-6 lg:px-8 bg-emerald-pale">

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 
@@ -13,15 +14,9 @@ export default function AcademicsPage() {
         <div className="bg-white">
             {/* Hero Section */}
             <section className="min-h-[60vh] bg-off-white flex items-center justify-center relative overflow-hidden px-4">
-                <div className="absolute inset-0 opacity-3">
-                    <svg className="w-full h-full" viewBox="0 0 1200 600">
-                        <defs>
-                            <pattern id="diagonal" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                                <line x1="0" y1="0" x2="40" y2="40" stroke="currentColor" strokeWidth="1" />
-                            </pattern>
-                        </defs>
-                        <rect width="1200" height="600" fill="url(#diagonal)" />
-                    </svg>
+                <div className="absolute inset-0 z-0">
+                    <Image src="/img/DSC_6594.JPG" alt="Academics" fill className="object-cover opacity-20" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/90 to-white/40" />
                 </div>
 
                 <motion.div
@@ -34,11 +29,11 @@ export default function AcademicsPage() {
                         A School on the Rise — Year After Year
                     </h1>
                     <p className="font-sans text-gray-700 text-lg leading-relaxed max-w-2xl">
-                        From a mean score of 4.7 to a landmark 7.0 — the academic trajectory of St. Elizabeth Morpus is West Pokot's greatest education success story.
+                        From a mean score of 4.7 to a landmark 8.2 — the academic trajectory of St. Elizabeth Morpus is West Pokot's greatest education success story.
                     </p>
                     <div className="flex gap-4 mt-8">
                         <div className="bg-emerald-primary text-white px-6 py-3 rounded-lg font-semibold">
-                            7.0 Best Mean Score
+                            8.2 Best Mean Score
                         </div>
                         <div className="bg-gold text-ink px-6 py-3 rounded-lg font-semibold">
                             Outperforms National Schools
@@ -55,6 +50,13 @@ export default function AcademicsPage() {
                         whileInView={{ opacity: 1 }}
                         className="mb-16"
                     >
+                        <div className="grid grid-cols-3 gap-4 mb-10 h-52">
+                            {['/img/DSC_6596.JPG', '/img/DSC_6602.JPG', '/img/DSC_6608.JPG'].map((src, i) => (
+                                <div key={i} className="relative rounded-2xl overflow-hidden">
+                                    <Image src={src} alt="Pathway" fill className="object-cover" />
+                                </div>
+                            ))}
+                        </div>
                         <h2 className="font-display font-bold text-4xl text-ink mb-4">Senior School Pathways — CBC Grade 10, 11 & 12</h2>
                         <p className="font-sans text-gray-700 text-lg leading-relaxed max-w-3xl">
                             In January 2026, St. Elizabeth Girls Senior School Morpus proudly admitted its first cohort of Grade 10 learners under Kenya's Competency-Based Curriculum (CBC). Students at Senior School specialize in one of three career pathways, taking a total of seven subjects per week across 40 40-minute lessons.
@@ -141,7 +143,7 @@ export default function AcademicsPage() {
                                     { year: 'Year 2', score: 5.2 },
                                     { year: 'Year 3', score: 5.9 },
                                     { year: 'Year 4', score: 6.5 },
-                                    { year: 'Latest', score: 7.0, isLatest: true }
+                                    { year: 'Latest', score: 8.2, isLatest: true }
                                 ].map((item, i) => (
                                     <motion.div
                                         key={i}
@@ -181,7 +183,7 @@ export default function AcademicsPage() {
                         >
                             {[
                                 { icon: '📈', title: 'Consistent Annual Improvement', desc: 'No decline in mean scores across any recorded academic year under current leadership' },
-                                { icon: '🏫', title: 'Outperforming National Institutions', desc: 'A mean of 7.0 positions St. Elizabeth above multiple larger national schools' },
+                                { icon: '🏫', title: 'Outperforming National Institutions', desc: 'A mean of 8.2 positions St. Elizabeth above multiple larger national schools' },
                                 { icon: '📋', title: 'CBC-Ready Teaching Staff', desc: 'Teachers trained in CBC pedagogy ahead of the January 2026 Grade 10 intake' },
                                 { icon: '🎓', title: 'University Placement Pipeline', desc: 'Growing number of graduates securing admission to Kenyan public universities' }
                             ].map((item, i) => (
@@ -322,6 +324,15 @@ export default function AcademicsPage() {
                     </motion.div>
                 </div>
             </section>
+
+            {/* Photo Break */}
+            <div className="grid grid-cols-2 md:grid-cols-4 h-56 overflow-hidden">
+                {['/img/DSC_6614.JPG', '/img/DSC_6619.JPG', '/img/DSC_6624.JPG', '/img/DSC_6630.JPG'].map((src, i) => (
+                    <div key={i} className="relative overflow-hidden">
+                        <Image src={src} alt="School life" fill className="object-cover hover:scale-105 transition-transform duration-500" />
+                    </div>
+                ))}
+            </div>
 
             {/* Academic Life */}
             <section className="py-32 px-4 sm:px-6 lg:px-8 bg-emerald-pale">

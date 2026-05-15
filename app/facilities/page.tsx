@@ -2,22 +2,16 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function FacilitiesPage() {
     return (
         <div className="bg-white">
             {/* Hero Section */}
             <section className="min-h-[60vh] bg-off-white flex items-center justify-center relative overflow-hidden px-4">
-                <div className="absolute inset-0 opacity-3">
-                    <svg className="w-full h-full" viewBox="0 0 1200 600">
-                        <defs>
-                            <pattern id="blueprint" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
-                                <rect x="0" y="0" width="50" height="50" fill="none" stroke="currentColor" strokeWidth="0.5" />
-                                <circle cx="25" cy="25" r="3" fill="currentColor" />
-                            </pattern>
-                        </defs>
-                        <rect width="1200" height="600" fill="url(#blueprint)" />
-                    </svg>
+                <div className="absolute inset-0 z-0">
+                    <Image src="/img/DSC_6597.JPG" alt="Campus" fill className="object-cover opacity-25" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/60 to-white/80" />
                 </div>
 
                 <motion.div
@@ -49,6 +43,15 @@ export default function FacilitiesPage() {
                     </div>
                 </motion.div>
             </section>
+
+            {/* Photo Strip */}
+            <div className="grid grid-cols-3 md:grid-cols-6 h-44 overflow-hidden">
+                {['/img/DSC_6604.JPG', '/img/DSC_6609.JPG', '/img/DSC_6613.JPG', '/img/DSC_6620.JPG', '/img/DSC_6626.JPG', '/img/DSC_6631.JPG'].map((src, i) => (
+                    <div key={i} className="relative overflow-hidden">
+                        <Image src={src} alt="Facility" fill className="object-cover hover:scale-110 transition-transform duration-500" />
+                    </div>
+                ))}
+            </div>
 
             {/* Facilities Overview Grid */}
             <section className="py-32 px-4 sm:px-6 lg:px-8 bg-white">
@@ -140,6 +143,9 @@ export default function FacilitiesPage() {
                             whileInView={{ opacity: 1, x: 0 }}
                             className="space-y-6"
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden">
+                                <Image src="/img/DSC_6636.JPG" alt="Digital Learning Centre" fill className="object-cover" />
+                            </div>
                             <h2 className="font-display font-bold text-4xl text-ink">West Pokot's Digital Classroom</h2>
 
                             <div className="grid grid-cols-2 gap-4">
@@ -190,6 +196,9 @@ export default function FacilitiesPage() {
                             whileInView={{ opacity: 1, x: 0 }}
                             className="space-y-8"
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden">
+                                <Image src="/img/DSC_6645.JPG" alt="Green compound" fill className="object-cover" />
+                            </div>
                             <div>
                                 <h2 className="font-display font-bold text-4xl text-ink mb-4">The Greenest Campus in West Pokot</h2>
                                 <p className="font-sans text-gray-700 leading-relaxed">
@@ -324,6 +333,9 @@ export default function FacilitiesPage() {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                         >
+                            <div className="relative h-64 rounded-2xl overflow-hidden mb-8">
+                                <Image src="/img/DSC_6649.JPG" alt="Boarding" fill className="object-cover" />
+                            </div>
                             <h2 className="font-display font-bold text-4xl text-ink mb-8">Full Boarding — Safety, Structure, and Community</h2>
 
                             <p className="font-sans text-gray-700 leading-relaxed mb-6">
